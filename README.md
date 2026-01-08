@@ -70,13 +70,9 @@ WorldWar/
 │   └── (reservado para configurações)
 │
 └── docs/                  # Documentação do projeto
-    ├── README_INSTALACAO.md
-    ├── COMO_JOGAR.md
-    ├── COMO_ACESSAR.md
-    ├── CHECKLIST_TESTES.md
-    ├── RESUMO_EXECUTIVO.md
-   ├── SOBRE_PROJETO.md
-    └── ...outras documentações
+    ├── DOCUMENTACAO_COMPLETA.md
+    ├── ESTRUTURA_VISUAL.md
+    └── SOBRE_PROJETO.md
 ```
 
 ## 🚀 Como Executar
