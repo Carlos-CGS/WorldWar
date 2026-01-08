@@ -1,0 +1,515 @@
+/* CSS Cadastro/Login - World War */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1a1a1a;
+    background-image: url('../img/guerra.jpg');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    font-family: Arial, sans-serif;
+    color: #333;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.topo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 12vh;
+    background: linear-gradient(135deg, #2C2C2C 0%, #1a1a1a 100%);
+    color: #D4AF37;
+    font-family: Georgia, serif;
+    font-size: 6vh;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 3px solid #8B0000;
+    text-shadow: 2px 2px 4px rgba(27, 94, 32, 0.8);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.topo .logo-inline {
+    height: 1em;
+    width: auto;
+    margin-right: 0.4em;
+    vertical-align: middle;
+}
+
+.principal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: calc(100vh - 12vh);
+    padding: 2vh 4vh;
+    margin-top: 12vh;
+    overflow-y: auto;
+}
+
+.container-cadastro {
+    background-color: rgba(76, 175, 80, 0.6);
+    border-radius: 1.5vh;
+    padding: 4vh;
+    max-width: 60vh;
+    width: 100%;
+    box-shadow: 0 0.8vh 1.6vh rgba(27, 94, 32, 0.8);
+    backdrop-filter: blur(1vh);
+}
+
+.container-painel {
+    background-color: rgba(76, 175, 80, 0.6);
+    border-radius: 1.5vh;
+    padding: 3vh;
+    max-width: 80vh;
+    width: 100%;
+    max-height: calc(88vh - 4vh);
+    overflow-y: auto;
+    box-shadow: 0 0.8vh 1.6vh rgba(27, 94, 32, 0.8);
+    backdrop-filter: blur(1vh);
+}
+
+h1 {
+    color: #D4AF37;
+    font-size: 4vh;
+    text-align: center;
+    margin-bottom: 2vh;
+    text-shadow: 1px 1px 2px rgba(27, 94, 32, 0.6);
+    letter-spacing: 0.1vh;
+}
+
+h2 {
+    color: #D4AF37;
+    font-size: 2.5vh;
+    text-align: center;
+    margin-bottom: 2vh;
+}
+
+.subtitulo {
+    color: #2C2C2C;
+    font-size: 2.2vh;
+    text-align: center;
+    margin-bottom: 3vh;
+    font-weight: bold;
+}
+
+.form-cadastro {
+    margin-top: 2vh;
+}
+
+.form-group {
+    margin-bottom: 2vh;
+}
+
+.form-group label {
+    display: block;
+    color: #2C2C2C;
+    font-size: 1.8vh;
+    margin-bottom: 0.8vh;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 1.2vh;
+    font-size: 1.8vh;
+    border: 2px solid rgba(27, 94, 32, 0.5);
+    border-radius: 0.5vh;
+    background-color: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #4CAF50;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 0.8vh rgba(76, 175, 80, 0.5);
+}
+
+.btn-cadastrar {
+    width: 100%;
+    padding: 1.5vh;
+    background-color: rgba(74, 107, 31, 0.7);
+    color: white;
+    font-size: 2.2vh;
+    font-weight: bold;
+    border: none;
+    border-radius: 0.8vh;
+    cursor: pointer;
+    margin-top: 2vh;
+    box-shadow: 0 0.4vh 0.8vh rgba(27, 94, 32, 0.5);
+    transition: transform 0.2s ease;
+}
+
+.btn-cadastrar:hover {
+    transform: scale(1.03);
+}
+
+.link-voltar {
+    text-align: center;
+    margin-top: 2vh;
+}
+
+.link-voltar a {
+    color: #2C2C2C;
+    font-size: 1.8vh;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.link-voltar a:hover {
+    color: #D4AF37;
+}
+
+.mensagem-resultado {
+    text-align: center;
+    padding: 3vh;
+}
+
+.mensagem-resultado.sucesso h1 {
+    color: #4CAF50;
+}
+
+.mensagem-resultado.erro h1 {
+    color: #8B0000;
+}
+
+.mensagem-resultado h2 {
+    color: #2C2C2C;
+    font-size: 2vh;
+    margin-top: 2vh;
+}
+
+.mensagem-resultado p {
+    color: #2C2C2C;
+    font-size: 1.8vh;
+    margin-top: 1vh;
+}
+
+.btn-voltar {
+    display: inline-block;
+    padding: 1.2vh 3vh;
+    background-color: rgba(74, 107, 31, 0.7);
+    color: white;
+    font-size: 2vh;
+    text-decoration: none;
+    border-radius: 0.8vh;
+    margin-top: 2vh;
+    box-shadow: 0 0.4vh 0.8vh rgba(27, 94, 32, 0.5);
+    transition: transform 0.2s ease;
+}
+
+.btn-voltar:hover {
+    transform: scale(1.05);
+}
+
+/* Estilos do Painel */
+.info-usuario {
+    background-color: rgba(255, 255, 255, 0.3);
+    padding: 2vh;
+    border-radius: 1vh;
+    margin: 2vh 0;
+}
+
+.info-usuario p {
+    color: #2C2C2C;
+    font-size: 1.8vh;
+    margin: 0.5vh 0;
+}
+
+.menu-painel {
+    margin: 3vh 0;
+}
+
+.opcoes-menu {
+    list-style: none;
+    padding: 0;
+}
+
+.opcoes-menu li {
+    margin: 1.5vh 0;
+}
+
+.opcoes-menu li a {
+    display: block;
+    padding: 1.5vh;
+    background-color: rgba(74, 107, 31, 0.7);
+    color: white;
+    font-size: 2vh;
+    text-decoration: none;
+    border-radius: 0.8vh;
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.opcoes-menu li a:hover {
+    transform: scale(1.03);
+}
+
+/* Ranking */
+.ranking {
+    margin-top: 3vh;
+}
+
+/* Container para destacar o Top 5 */
+.ranking-box {
+    background: rgba(255, 255, 255, 0.38);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 1vh;
+    padding: 2vh;
+    box-shadow: 0 0.6vh 1.2vh rgba(0, 0, 0, 0.18);
+}
+
+/* Título do ranking mais legível */
+.ranking .ranking-title {
+    color: #0e0e0e;
+    text-shadow: none;
+    margin-bottom: 1.6vh;
+}
+
+/* Estilos base dos cards do ranking (desktop e mobile) */
+.ranking-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2vh;
+    margin-top: 1.2vh;
+}
+
+.ranking-card {
+    display: flex;
+    align-items: center;
+    gap: 1.6vh;
+    background: linear-gradient(135deg, rgba(74, 107, 31, 0.75) 0%, rgba(46, 125, 50, 0.75) 100%);
+    color: #fff;
+    padding: 1.6vh 1.8vh;
+    border-radius: 1vh;
+    box-shadow: 0 0.8vh 1.6vh rgba(0, 0, 0, 0.25);
+}
+
+.pos-badge {
+    min-width: 6vh;
+    min-height: 6vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #D4AF37;
+    color: #1a1a1a;
+    font-weight: 800;
+    box-shadow: 0 0.4vh 1.2vh rgba(212, 175, 55, 0.45);
+}
+
+.rk-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    width: 100%;
+}
+
+.rk-nome {
+    font-size: 2.2vh;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.rk-pontos {
+    font-size: 2vh;
+    font-weight: 800;
+}
+
+.ranking-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 2vh;
+}
+
+/* Ajustes específicos da página de cadastro/alteração para caber sem scroll */
+.page-cadastro .principal {
+    overflow-y: hidden; /* evita scroll interno */
+}
+
+.page-cadastro .container-cadastro {
+    padding: 3vh; /* menos padding para reduzir a altura total */
+}
+
+.page-cadastro h1 { margin-bottom: 1.6vh; }
+.page-cadastro .subtitulo { margin-bottom: 2vh; }
+.page-cadastro .form-cadastro { margin-top: 1.6vh; }
+
+.page-cadastro .form-group { margin-bottom: 1.4vh; }
+.page-cadastro .form-group label { margin-bottom: 0.6vh; }
+.page-cadastro .form-group .info-obs {
+    font-size: 1.4vh;
+    color: #666;
+    margin-top: 0.4vh;
+    margin-bottom: 0;
+    line-height: 1.2;
+}
+
+/* Dica de senha com maior contraste/legibilidade */
+.page-cadastro .form-group .obs-senha {
+    font-size: 1.6vh;
+    color: #0f0f0f;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 0.6vh 0.8vh;
+    border-radius: 0.6vh;
+    border-left: 0.5vh solid #0D47A1; /* destaque sutil */
+    font-weight: 600;
+}
+
+.page-cadastro .btn-cadastrar {
+    margin-top: 1.4vh;
+    padding: 1.2vh;
+}
+
+/* Ajustes específicos da página do painel para caber sem scroll */
+.page-painel .principal {
+    overflow: hidden; /* sem scroll vertical/horizontal no wrapper */
+    padding: 1.5vh 2vh;
+}
+
+.page-painel .container-painel {
+    max-height: calc(100vh - 14vh); /* ocupa a janela toda abaixo do topo */
+    overflow: hidden; /* sem scroll interno */
+    padding: 2vh;
+}
+
+.page-painel h1 { font-size: 3.2vh; margin-bottom: 1.2vh; }
+.page-painel .subtitulo { font-size: 1.8vh; margin-bottom: 1.6vh; }
+.page-painel .info-usuario { margin: 1.2vh 0; padding: 1.4vh; }
+.page-painel .acoes-principais { margin: 1.2vh 0 1.8vh; gap: 1.4vh; }
+.page-painel .btn-primario, .page-painel .btn-secundario { padding: 1.2vh 3.2vh; font-size: 2vh; }
+
+.page-painel .ranking { margin-top: 1.2vh; }
+.page-painel .ranking-box { padding: 1.4vh; }
+.page-painel .ranking .ranking-title { font-size: 2.2vh; margin-bottom: 1.2vh; }
+.page-painel .ranking-cards { grid-template-columns: repeat(2, 1fr); gap: 1vh; }
+.page-painel .ranking-card { padding: 1.2vh 1.4vh; }
+.page-painel .pos-badge { min-width: 5vh; min-height: 5vh; }
+.page-painel .rk-nome { font-size: 2vh; }
+.page-painel .rk-pontos { font-size: 1.8vh; }
+.page-painel .botoes-acao { margin-top: 1.6vh; }
+.page-painel .btn-logout { padding: 1.2vh 3.2vh; font-size: 2vh; }
+
+@media (max-width: 768px) {
+    .page-painel .ranking-cards { grid-template-columns: 1fr; }
+    .page-painel h1 { font-size: 3vh; }
+    .page-painel .btn-primario, .page-painel .btn-secundario { font-size: 1.9vh; }
+}
+
+/* Barra separadora simples */
+.page-cadastro .secao-barra {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.28);
+    margin: 1.4vh 0 1.2vh;
+}
+
+.ranking-list li {
+    display: grid;
+    grid-template-columns: 60px 1fr 120px;
+    align-items: center;
+    gap: 1vh;
+    background-color: rgba(74, 107, 31, 0.7);
+    color: white;
+    padding: 1.4vh 1.6vh;
+    border-radius: 0.8vh;
+    box-shadow: 0 0.4vh 0.8vh rgba(0, 0, 0, 0.25);
+    margin-bottom: 1vh;
+    font-size: 2vh;
+}
+
+.ranking-list .posicao {
+    font-weight: bold;
+    color: #D4AF37;
+    text-align: center;
+}
+
+.ranking-list .nome {
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.ranking-list .pontos {
+    text-align: right;
+    font-weight: bold;
+}
+
+.botoes-acao {
+    text-align: center;
+    margin-top: 3vh;
+}
+
+.acoes-principais {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2vh;
+    margin: 2vh 0 3vh;
+}
+
+.btn-logout {
+    display: inline-block;
+    padding: 1.5vh 4vh;
+    background-color: #8B0000;
+    color: white;
+    font-size: 2.2vh;
+    text-decoration: none;
+    border-radius: 0.8vh;
+    box-shadow: 0 0.4vh 0.8vh rgba(139, 0, 0, 0.5);
+    transition: transform 0.2s ease;
+    font-weight: bold;
+}
+
+.btn-logout:hover {
+    transform: scale(1.05);
+}
+
+.btn-primario,
+.btn-secundario {
+    display: inline-block;
+    padding: 1.6vh 4.4vh;
+    color: white;
+    font-size: 2.2vh;
+    text-decoration: none;
+    border-radius: 0.8vh;
+    box-shadow: 0 0.4vh 0.8vh rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+    font-weight: bold;
+    margin-right: 1vh;
+}
+
+.btn-primario {
+    background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+    border: 2px solid #A5D6A7;
+    box-shadow: 0 0.8vh 1.6vh rgba(46, 125, 50, 0.45);
+    transform: translateZ(0);
+}
+
+.btn-secundario {
+    background: linear-gradient(135deg, #1565C0 0%, #0D47A1 100%);
+    border: 2px solid rgba(21, 101, 192, 0.35);
+    box-shadow: 0 0.5vh 1.0vh rgba(21, 101, 192, 0.35);
+}
+
+.btn-primario:hover,
+.btn-secundario:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .topo {
+        font-size: 4vh;
+        height: 10vh;
+    }
+    
+        .ranking-cards { margin-top: 2vh; }

@@ -1,0 +1,187 @@
+
+* {
+	margin:0;
+	padding:0;
+	box-sizing: border-box;
+}
+
+html, body {
+	height: 100vh;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+.esta_div {
+	position:fixed;
+	top: 0;
+	width:100%;
+	height:12vh;
+	background: linear-gradient(135deg, #2C2C2C 0%, #1a1a1a 50%, #3d3d3d 100%);
+	color:#D4AF37;
+	font-family:georgia, arial, helvetica;
+	font-size:10vh;
+	text-align:center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-bottom:3px solid #8B0000;
+	text-shadow:3px 3px 5px #000000, 0 0 10px rgba(212, 175, 55, 0.5);
+	flex-shrink: 0;
+	z-index: 100;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.esta_div .logo-inline {
+	height: 1em;
+	width: auto;
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+#titulo_div {
+	font-family:"comic sans ms",arial, helvetica;
+	font-weight:bold;
+	font-size:6vh;
+	color:#D4AF37;
+	text-align:center;
+	text-shadow:3px 3px 6px rgba(0, 0, 0, 0.8), 0 0 15px rgba(212, 175, 55, 0.5);
+	margin: 0;
+	padding: 1.5vh 2vh;
+	position: relative;
+	z-index: 50;
+	letter-spacing: 0.2vh;
+	width: 100%;
+}
+
+a{
+	font-family:georgia,"comic sans ms", arial;
+	font-size:2.4vh;
+	color:#FFFFFF;
+	margin:0.6vh;
+	text-shadow:2px 2px 2px #000000;
+	text-decoration:none;
+	display: block;
+	padding: 1.6vh 2.4vh;
+	border-radius: 8px;
+	transition: all 0.3s ease;
+	background: rgba(74, 107, 31, 0.7);
+	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	white-space: nowrap;
+	text-align: center;
+}
+a:hover{
+	background: rgba(74, 107, 31, 0.95);
+	color: #AAAAAA;
+	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+	transform: scale(1.05);
+}
+.div_login{
+	position:relative;
+	width:50vh;
+	height:auto;
+	padding: 4vh;
+	font-family:georgia, "comic sans ms", arial;
+	font-size:3vh;
+	text-align:center;
+	color:#1a3a1a;
+	text-shadow:1px 1px 2px rgba(255, 255, 255, 0.5);
+	background: rgba(76, 175, 80, 0.6);
+	border-radius: 15px;
+	box-shadow: 0 12px 30px rgba(27, 94, 32, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+	border: 2px solid rgba(76, 175, 80, 0.8);
+	backdrop-filter: blur(10px);
+	flex-shrink: 0;
+}
+
+.div_login input[type="text"],
+.div_login input[type="password"] {
+	width: 100%;
+	height: 6vh;
+	padding: 0 1.8vh;
+	margin: 1.2vh 0;
+	border: 1px solid rgba(76, 175, 80, 0.6);
+	border-radius: 8px;
+	font-size: 2.4vh;
+	background: rgba(255, 255, 255, 0.85);
+	color: #1a3a1a;
+	font-family: georgia, arial, helvetica;
+	transition: all 0.3s ease;
+	box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.div_login input[type="text"]::placeholder,
+.div_login input[type="password"]::placeholder {
+	color: rgba(26, 58, 26, 0.5);
+}
+
+.div_login input[type="text"]:focus,
+.div_login input[type="password"]:focus {
+	outline: none;
+	border-color: rgba(27, 94, 32, 0.8);
+	background: rgba(255, 255, 255, 0.95);
+	box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1), 0 0 8px rgba(76, 175, 80, 0.4);
+}
+
+.div_login input[type="submit"] {
+	width: 100%;
+	padding: 1.6vh;
+	margin-top: 2.5vh;
+	background: linear-gradient(135deg, #00006C 0%, #0000A0 100%);
+	color: #AAAAAA;
+	border: none;
+	border-radius: 8px;
+	cursor: pointer;
+	font-size: 2.8vh;
+	font-weight: bold;
+	transition: all 0.3s ease;
+	box-shadow: 0 6px 12px rgba(0, 0, 107, 0.4);
+	text-shadow: 1px 1px 2px #000000;
+}
+
+.div_login input[type="submit"]:hover {
+	background: linear-gradient(135deg, #0000A0 0%, #0000D0 100%);
+	box-shadow: 0 8px 16px rgba(0, 0, 107, 0.6);
+	transform: translateY(-2px);
+}
+
+.principal {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: flex-end;
+	gap: 2vh;
+	padding: 0;
+	width: 100%;
+	flex: 1;
+	overflow: hidden;
+	background: url("img/guerra.jpg") no-repeat center center fixed;
+	background-size: cover;
+	background-attachment: fixed;
+	position: relative;
+}
+
+.container_login {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-end;
+	align-items: flex-start;
+	gap: 2vh;
+	padding: 2vh;
+	margin-right: 2vh;
+	margin-top: 14vh;
+}
+
+.atalhos {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 1.2vh;
+	background: rgba(0, 0, 0, 0.3);
+	padding: 2vh;
+	border-radius: 15px;
+	box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	flex-shrink: 0;
+	width: 24vh;
+	max-width: 24vh;
+}

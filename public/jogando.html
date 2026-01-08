@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>World War - Jogando</title>
+<link rel="stylesheet" type="text/css" href="../assets/css/jogando.css" />
+<link rel="shortcut icon" type="image/x-icon" href="../assets/img/logoGame.png" />
+</head>
+
+<body>
+<!-- Header -->
+<header>
+    <h1><img class="logo-inline" src="../assets/img/logoGame.png" alt="World War" /> World War</h1>
+    <nav>
+        <ul>
+            <li><a href="../src/painel.php">🏠 Retornar acampamento</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Container Principal -->
+<div class="container">
+    <!-- Barra de Status -->
+    <div class="status-bar">
+        <div class="status-info">
+            <div>
+                <label>Turno:</label>
+                <span id="turno-atual">Posicionamento</span>
+            </div>
+            <div>
+                <label>Mensagem:</label>
+                <span id="mensagem-status">Posicione seus 10 cards nas colunas da esquerda</span>
+            </div>
+        </div>
+        <div class="botoes-controle">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-right: 1rem;">
+                <label style="color: #D4AF37; font-size: 0.75rem; font-weight: 600;">Cor dos cards do inimigo:</label>
+                <select id="cor-inimigo" class="btn" style="padding: 0.3rem 0.5rem; font-size: 0.75rem;">
+                    <option value="verde" selected>Verde</option>
+                    <option value="vermelho">Vermelho</option>
+                    <option value="azul">Azul</option>
+                    <option value="cinza">Cinza</option>
+                </select>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-right: 1rem;">
+                <label style="color: #D4AF37; font-size: 0.75rem; font-weight: 600;">Dificuldade:</label>
+                <select id="dificuldade" class="btn" style="padding: 0.3rem 0.5rem; font-size: 0.75rem;">
+                    <option value="facil" selected>Fácil</option>
+                    <option value="medio">Médio</option>
+                    <option value="dificil">Difícil</option>
+                </select>
+            </div>
+            <button id="btn-mute" class="btn" aria-pressed="false">🔊 Som</button>
+            <button id="btn-reiniciar" class="btn" style="display:none;">Abandonar batalha</button>
+        </div>
+    </div>
+
+    <!-- Área do Jogo: Deck + Tabuleiro -->
+    <div class="game-area">
+        <!-- Deck do Jogador (esquerda) -->
+        <div class="player-deck">
+            <button id="btn-iniciar" class="btn btn-start" style="display:none;">Iniciar Jogo</button>
+            <h2>📋 Seus Cards</h2>
+            <div id="cards-disponiveis"></div>
+        </div>
+
+        <!-- Tabuleiro (direita) -->
+        <div class="board">
+            <div class="board-grid">
+                <!-- Linha 0: PC -->
+                <div class="row" data-owner="pc">
+                    <div class="cell pc-zone" data-row="0" data-col="0"></div>
+                    <div class="cell pc-zone" data-row="0" data-col="1"></div>
+                    <div class="cell pc-zone" data-row="0" data-col="2"></div>
+                    <div class="cell pc-zone" data-row="0" data-col="3"></div>
+                    <div class="cell pc-zone" data-row="0" data-col="4"></div>
+                    <div class="cell pc-zone" data-row="0" data-col="5"></div>
+                    <div class="cell pc-zone" data-row="0" data-col="6"></div>
+                </div>
+                <!-- Linha 1: PC -->
+                <div class="row" data-owner="pc">
+                    <div class="cell pc-zone" data-row="1" data-col="0"></div>
+                    <div class="cell pc-zone" data-row="1" data-col="1"></div>
+                    <div class="cell pc-zone" data-row="1" data-col="2"></div>
+                    <div class="cell pc-zone" data-row="1" data-col="3"></div>
+                    <div class="cell pc-zone" data-row="1" data-col="4"></div>
+                    <div class="cell pc-zone" data-row="1" data-col="5"></div>
+                    <div class="cell pc-zone" data-row="1" data-col="6"></div>
+                </div>
+                <!-- Linha 2: Neutra -->
+                <div class="row" data-owner="neutral">
+                    <div class="cell neutral-zone" data-row="2" data-col="0"></div>
+                    <div class="cell neutral-zone" data-row="2" data-col="1"></div>
+                    <div class="cell neutral-zone" data-row="2" data-col="2"></div>
+                    <div class="cell neutral-zone" data-row="2" data-col="3"></div>
+                    <div class="cell neutral-zone" data-row="2" data-col="4"></div>
+                    <div class="cell neutral-zone" data-row="2" data-col="5"></div>
+                    <div class="cell neutral-zone" data-row="2" data-col="6"></div>
+                </div>
+                <!-- Linha 3: Jogador -->
+                <div class="row" data-owner="player">
+                    <div class="cell player-zone" data-row="3" data-col="0"></div>
+                    <div class="cell player-zone" data-row="3" data-col="1"></div>
+                    <div class="cell player-zone" data-row="3" data-col="2"></div>
+                    <div class="cell player-zone" data-row="3" data-col="3"></div>
+                    <div class="cell player-zone" data-row="3" data-col="4"></div>
+                    <div class="cell player-zone" data-row="3" data-col="5"></div>
+                    <div class="cell player-zone" data-row="3" data-col="6"></div>
+                </div>
+                <!-- Linha 4: Jogador -->
+                <div class="row" data-owner="player">
+                    <div class="cell player-zone" data-row="4" data-col="0"></div>
+                    <div class="cell player-zone" data-row="4" data-col="1"></div>
+                    <div class="cell player-zone" data-row="4" data-col="2"></div>
+                    <div class="cell player-zone" data-row="4" data-col="3"></div>
+                    <div class="cell player-zone" data-row="4" data-col="4"></div>
+                    <div class="cell player-zone" data-row="4" data-col="5"></div>
+                    <div class="cell player-zone" data-row="4" data-col="6"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de Resultado -->
+<div id="modal-resultado" class="modal" style="display:none;">
+    <div class="modal-content">
+        <h2 id="modal-titulo"></h2>
+        <p id="modal-mensagem"></p>
+        <button id="modal-btn-fechar" class="btn">Jogar Novamente</button>
+    </div>
+</div>
+
+<script src="../assets/js/jogando.js"></script>
+</body>
+</html>

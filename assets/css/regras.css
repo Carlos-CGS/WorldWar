@@ -1,0 +1,258 @@
+/* CSS Regras - World War */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1a1a1a;
+    background-image: url('../img/guerra.jpg');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    font-family: Arial, sans-serif;
+    color: #333;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.topo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 12vh;
+    background: linear-gradient(135deg, #2C2C2C 0%, #1a1a1a 100%);
+    color: #D4AF37;
+    font-family: Georgia, serif;
+    font-size: 6vh;
+    font-weight: bold;
+    text-align: center;
+    border-bottom: 3px solid #8B0000;
+    text-shadow: 2px 2px 4px rgba(27, 94, 32, 0.8);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.principal {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    margin-top: 12vh;
+    padding: 4vh;
+}
+
+.conteudo {
+    background-color: rgba(76, 175, 80, 0.6);
+    border-radius: 1.5vh;
+    padding: 3vh;
+    max-width: 90vw;
+    box-shadow: 0 0.8vh 1.6vh rgba(27, 94, 32, 0.8);
+    backdrop-filter: blur(1vh);
+}
+
+h1 {
+    color: #D4AF37;
+    font-size: 4vh;
+    text-align: center;
+    margin-bottom: 2vh;
+    text-shadow: 1px 1px 2px rgba(27, 94, 32, 0.6);
+    letter-spacing: 0.2vh;
+}
+
+h2 {
+    color: #D4AF37;
+    font-size: 3vh;
+    margin-top: 2.5vh;
+    margin-bottom: 1.5vh;
+    border-bottom: 2px solid #D4AF37;
+    padding-bottom: 0.8vh;
+}
+
+p {
+    color: #2C2C2C;
+    font-size: 1.8vh;
+    line-height: 1.6;
+    margin-bottom: 1vh;
+}
+
+.objetivo {
+    margin-bottom: 2.5vh;
+}
+
+.regras-gerais {
+    margin-bottom: 2.5vh;
+}
+
+.regras-list {
+    margin-left: 3vh;
+    list-style-type: decimal;
+}
+
+.regras-list li {
+    color: #2C2C2C;
+    font-size: 1.8vh;
+    margin-bottom: 1.2vh;
+    line-height: 1.5;
+}
+
+.card-section {
+    text-align: center;
+    margin: 3vh 0;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    margin: 2vh 0;
+}
+
+.card-container img {
+    max-width: 100%;
+    height: auto;
+    max-height: 40vh;
+    border-radius: 1vh;
+    box-shadow: 0 0.8vh 1.6vh rgba(27, 94, 32, 0.8);
+}
+
+.medalhas-section {
+    margin-top: 3vh;
+}
+
+.medalhas-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2vh;
+    margin: 2vh 0;
+}
+
+.medalha-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1.5vh;
+}
+
+.medalha-item img {
+    max-width: 20vh;
+    height: auto;
+    border-radius: 1vh;
+    box-shadow: 0 0.8vh 1.6vh rgba(27, 94, 32, 0.8);
+}
+
+.medalha-item p {
+    color: #2C2C2C;
+    font-size: 1.6vh;
+    text-align: center;
+    margin-top: 1vh;
+    font-weight: bold;
+}
+
+/* Seção Online */
+.online-section {
+    margin-top: 3vh;
+    padding: 2vh;
+    background: rgba(255, 215, 0, 0.1);
+    border: 2px solid #D4AF37;
+    border-radius: 1vh;
+}
+
+.online-intro {
+    color: #2C2C2C;
+    font-size: 2vh;
+    font-weight: bold;
+    margin-bottom: 2vh;
+}
+
+.regras-online h3 {
+    color: #D4AF37;
+    font-size: 2.2vh;
+    margin-top: 2vh;
+    margin-bottom: 1vh;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+    padding-bottom: 0.5vh;
+}
+
+.pontuacao-list,
+.penalidades-list {
+    margin-left: 3vh;
+    list-style-type: disc;
+}
+
+.pontuacao-list li,
+.penalidades-list li {
+    color: #2C2C2C;
+    font-size: 1.8vh;
+    margin-bottom: 1vh;
+    line-height: 1.5;
+}
+
+.pontuacao-list strong,
+.penalidades-list strong {
+    color: #1B5E20;
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 3vh;
+    gap: 2vh;
+}
+
+.btn-voltar {
+    display: inline-block;
+    padding: 1.2vh 3vh;
+    background-color: rgba(74, 107, 31, 0.7);
+    color: white;
+    font-size: 2.4vh;
+    text-decoration: none;
+    border-radius: 0.8vh;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 0.4vh 0.8vh rgba(27, 94, 32, 0.5);
+    transition: transform 0.2s ease;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
+
+.btn-voltar:hover {
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .topo {
+        font-size: 4vh;
+        height: 10vh;
+    }
+    
+    .principal {
+        margin-top: 10vh;
+        padding: 2vh;
+    }
+    
+    .conteudo {
+        max-width: 95vw;
+    }
+    
+    h1 {
+        font-size: 3vh;
+    }
+    
+    h2 {
+        font-size: 2.2vh;
+    }
+    
+    .medalhas-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}

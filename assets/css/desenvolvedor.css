@@ -1,0 +1,199 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", georgia, arial, helvetica, sans-serif;
+    color: #f4f4f4;
+    background: linear-gradient(135deg, rgba(9, 12, 20, 0.9), rgba(24, 28, 36, 0.9)), url("../img/guerra.jpg") center/cover fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(15, 20, 28, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo {
+    height: 52px;
+    width: 52px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.titles {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.label {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #f0d36d;
+}
+
+.tag {
+    font-size: 13px;
+    color: #d1d1d1;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    text-align: center;
+    border: 1px solid transparent;
+}
+
+.btn.ghost {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #f4f4f4;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.btn.ghost:hover {
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateY(-1px);
+}
+
+.btn.solid {
+    background: linear-gradient(135deg, #0f5c2d, #0b7a3c);
+    color: #f4f4f4;
+    box-shadow: 0 10px 24px rgba(11, 122, 60, 0.35);
+}
+
+.btn.solid:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(1100px, 100%);
+    margin: 0 auto 32px auto;
+}
+
+.card {
+    background: rgba(17, 22, 30, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+}
+
+.card h1,
+.card h2 {
+    color: #f0d36d;
+    margin-bottom: 10px;
+    letter-spacing: 0.4px;
+}
+
+.card p {
+    line-height: 1.55;
+    color: #e1e1e1;
+}
+
+.card.highlight {
+    border: 1px solid rgba(240, 211, 109, 0.4);
+    background: rgba(19, 27, 37, 0.9);
+}
+
+.lead {
+    font-size: 16px;
+    color: #f4f4f4;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.interests ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.interests li {
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    color: #eaeaea;
+}
+
+.cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+@media (max-width: 680px) {
+    body {
+        padding: 16px;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .cta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

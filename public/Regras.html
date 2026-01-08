@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>World War - Regras do Jogo</title>
+<link rel="stylesheet" type="text/css" href="../assets/css/regras.css" />
+<link rel="shortcut icon" type="image/x-icon" href="../assets/img/logoGame.png" />
+</head>
+
+<body>
+<div class="topo">World War</div>
+<div class="principal">
+    <div class="conteudo">
+        <h1>Regras do Jogo</h1>
+
+        <section class="objetivo">
+            <h2>Objetivo</h2>
+            <p>Localizar entre os cards do oponente qual é o do "Alto Comando" e destruí-lo.</p>
+        </section>
+
+        <section class="regras-gerais">
+            <h2>Regras Gerais</h2>
+            <ol class="regras-list">
+                <li>Cada jogador inicia o jogo com um deck de 27 cartas, do qual 10 cartas são sorteadas aleatoriamente e devem ser posicionadas estrategicamente para a batalha;</li>
+                <li>O deck é dividido em patentes que vão de 0 até 10, sendo 0 o menor e 10 o maior;</li>
+                <li>Todos os cards iniciam com a face escondida;</li>
+                <li>Nenhum card pode avançar por cima de outro do próprio deck;</li>
+                <li>Ao atacar é necessário revelar a face dos cards envolvidos, e após voltar a posição original;</li>
+                <li>Quando um card ataca o outro, vence o de maior patente, exceto nos casos especiais;</li>
+                <li>Quando ocorre um empate de patentes ao atacar, os dois cards são destruídos;</li>
+                <li>Ao vencer um ataque, o card avança para o local ocupado pelo card inimigo;</li>
+                <li>Ao resistir a um ataque, o card permanece em seu local;</li>
+                <li>O card "Granada" destrói os cards nível 0 até o 7, sendo que após usada some junto da carta do oponente, independente de vencer ou não;</li>
+                <li>O card "Bomba Atômica" destrói todos os cards do 0 ao 10, exceto contra o "Oficial Sniper", que a desarma; este card não pode se mover no tabuleiro.</li>
+                <li>O card "Oficial Sniper" perde para todos, porém destrói o card "Alto Comando";</li>
+                <li>O card "Oficial Sniper" é o único capaz de desarmar a "Bomba Atômica", destruindo-a sem ser destruído;</li>
+                <li>Vence o jogo quem conseguir destruir a carta "Alto Comando" de seu oponente.</li>
+            </ol>
+        </section>
+
+        <section class="card-section">
+            <h2>Card "Alto Comando"</h2>
+            <div class="card-container">
+                <img src="../assets/img/cards/card-alto-comando.jpg" alt="Card Alto Comando" />
+            </div>
+        </section>
+
+        <section class="medalhas-section">
+            <h2>Medalhas</h2>
+            <div class="medalhas-container">
+                <div class="medalha-item">
+                    <img src="../assets/img/cards/medalha-1.jpg" alt="Medalha Nível 1" />
+                    <p>Medalha Nível 01 - Vencer 05 Batalhas</p>
+                </div>
+                <div class="medalha-item">
+                    <img src="../assets/img/cards/medalha-2.jpg" alt="Medalha Nível 2" />
+                    <p>Medalha Nível 02 - Vencer 10 Batalhas</p>
+                </div>
+                <div class="medalha-item">
+                    <img src="../assets/img/cards/medalha-3.jpg" alt="Medalha Nível 3" />
+                    <p>Medalha Nível 03 - Vencer 20 Batalhas</p>
+                </div>
+                <div class="medalha-item">
+                    <img src="../assets/img/cards/medalha-4.jpg" alt="Medalha Nível 4" />
+                    <p>Medalha Nível 04 - Vencer 40 Batalhas</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="online-section">
+            <h2>🌐 Modo Jogo Online</h2>
+            <p class="online-intro">No modo online, você joga contra outro jogador em tempo real. Regras adicionais aplicam-se:</p>
+            
+            <div class="regras-online">
+                <h3>Sistema de Pontuação Online</h3>
+                <ul class="pontuacao-list">
+                    <li><strong>Vitória:</strong> +5 pontos online</li>
+                    <li><strong>Derrota:</strong> +1 ponto online</li>
+                    <li><strong>Abandono:</strong> 0 pontos + 1 derrota (adversário ganha +5 pontos)</li>
+                </ul>
+
+                <h3>Timer de Turno</h3>
+                <p>Cada jogador tem <strong>10 segundos</strong> para realizar sua jogada (movimento ou ataque). Se o tempo acabar, o turno passa automaticamente para o adversário.</p>
+
+                <h3>Penalidades</h3>
+                <ul class="penalidades-list">
+                    <li>Quem abandonar a partida clicando em "Abandonar Partida" perde imediatamente</li>
+                    <li>A pontuação é atualizada automaticamente no ranking online</li>
+                    <li>Partidas inativas por mais de 5 minutos são canceladas automaticamente</li>
+                </ul>
+
+                <h3>Matchmaking</h3>
+                <p>Ao entrar no modo online, você será automaticamente conectado com outro jogador disponível. Se não houver adversários disponíveis, aguarde na sala de espera.</p>
+            </div>
+        </section>
+
+        <div class="nav-buttons">
+            <a href="../src/painel.php" class="btn-voltar">Voltar ao Início</a>
+        </div>
+    </div>
+</div>
+
+</body>
+
+</html>

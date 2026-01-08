@@ -1,0 +1,668 @@
+/* ===== ESTILOS HERDADOS DE jogando.css ===== */
+/* Importar base - mas vamos sobrescrever as zonas */
+@import url('jogando.css');
+
+/* ===== ESTILOS ESPECÍFICOS PARA JOGO ONLINE ===== */
+
+/* Override: Remover os estilos do .cell .card do jogando.css que afetam o deck */
+#cards-disponiveis {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.1rem !important;
+    padding: 0.15rem !important;
+}
+
+#cards-disponiveis .card {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 100%;
+}
+
+.player-deck {
+    max-width: 150px !important;
+}
+
+/* Grid do tabuleiro online */
+.game-area {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 0.4rem;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.game-started .game-area {
+    grid-template-columns: 130px 1fr;
+    gap: 0.3rem;
+}
+
+/* Deck do jogador online */
+.player-deck {
+    background: linear-gradient(160deg, rgba(18, 18, 18, 0.8) 0%, rgba(30, 30, 30, 0.85) 100%);
+    backdrop-filter: blur(10px);
+    border: 2px solid #4CAF50;
+    border-radius: 8px;
+    padding: 0.3rem;
+    width: 100%;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.game-started .player-deck {
+    padding: 0.2rem;
+}
+
+.player-deck h2 {
+    color: #D4AF37;
+    margin: 0 0 0.2rem;
+    text-align: center;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+}
+
+.btn-start {
+    width: 100%;
+    margin-bottom: 0.2rem;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.7rem;
+}
+
+#cards-disponiveis {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.2rem;
+    padding: 0.2rem;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: rgba(12, 12, 12, 0.4);
+    border-radius: 6px;
+}
+
+/* Scrollbar customizada */
+#cards-disponiveis::-webkit-scrollbar {
+    width: 6px;
+}
+
+#cards-disponiveis::-webkit-scrollbar-track {
+    background: rgba(44,44,44,0.5);
+    border-radius: 4px;
+}
+
+#cards-disponiveis::-webkit-scrollbar-thumb {
+    background: #D4AF37;
+    border-radius: 4px;
+}
+
+/* Cards */
+.card {
+    width: 100%;
+    aspect-ratio: 2/3;
+    cursor: grab;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.65);
+    background: #111;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.6);
+}
+
+.card.dragging {
+    opacity: 0.7;
+    cursor: grabbing;
+    transform: none;
+}
+
+/* Board online */
+.board {
+    background: rgba(44, 44, 44, 0.8);
+    backdrop-filter: blur(10px);
+    border: 3px solid #8B0000;
+    border-radius: 8px;
+    padding: 0.3rem;
+    box-shadow: 0 4px 20px rgba(139, 0, 0, 0.4);
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.board-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    height: 100%;
+    min-height: 0;
+    width: 100%;
+}
+
+.row {
+    display: flex;
+    gap: 1px;
+    width: 100%;
+    height: 20%;
+}
+
+.cell {
+    width: calc(100% / 7);
+    background: rgba(76, 175, 80, 0.1);
+    border: 0.5px solid rgba(76, 175, 80, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Cards dentro da célula */
+.cell .card {
+    position: absolute;
+    inset: 2px;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    object-fit: contain;
+    border-radius: 3px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+
+.cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.cell > * {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* Zona do adversário (vermelho) - SOBRESCREVER COM !important */
+.adversario-zone {
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.35) 0%, rgba(139, 0, 0, 0.45) 100%) !important;
+    border: 0.5px solid rgba(139, 0, 0, 0.7) !important;
+}
+
+.adversario-zone:hover {
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.45) 0%, rgba(139, 0, 0, 0.55) 100%) !important;
+    border-color: rgba(139, 0, 0, 0.9) !important;
+}
+
+/* Zona neutra (azul) - SOBRESCREVER COM !important */
+.neutral-zone {
+    background: linear-gradient(135deg, rgba(30, 58, 95, 0.35) 0%, rgba(46, 95, 143, 0.35) 100%) !important;
+    border: 0.5px solid rgba(30, 58, 95, 0.7) !important;
+}
+
+.neutral-zone:hover {
+    background: linear-gradient(135deg, rgba(30, 58, 95, 0.45) 0%, rgba(46, 95, 143, 0.45) 100%) !important;
+    border-color: rgba(30, 58, 95, 0.9) !important;
+}
+
+/* Zona do jogador (verde) - SOBRESCREVER COM !important */
+.player-zone {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.35) 0%, rgba(44, 95, 45, 0.35) 100%) !important;
+    border: 0.5px solid rgba(76, 175, 80, 0.7) !important;
+}
+
+.player-zone:hover {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.45) 0%, rgba(44, 95, 45, 0.45) 100%) !important;
+    border-color: rgba(76, 175, 80, 0.9) !important;
+}
+
+/* Destaque para movimento */
+.cell.highlight-move {
+    background: rgba(76, 175, 80, 0.4);
+    border: 2px solid #4CAF50;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.6);
+    animation: pulse-move 1s infinite;
+}
+
+@keyframes pulse-move {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 15px rgba(76, 175, 80, 0.6);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 0 20px rgba(76, 175, 80, 0.8);
+    }
+}
+
+/* Lobby / Matchmaking */
+.lobby-active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 8vh);
+    padding: 2rem;
+}
+
+.lobby-box {
+    background: linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(50, 50, 50, 0.95) 100%);
+    backdrop-filter: blur(15px);
+    border: 3px solid #D4AF37;
+    border-radius: 15px;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+.lobby-box h2 {
+    color: #D4AF37;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.lobby-status {
+    margin: 2rem 0;
+}
+
+.lobby-status p {
+    font-size: 1.2rem;
+    color: #4CAF50;
+    margin-bottom: 1.5rem;
+}
+
+.spinner {
+    border: 4px solid rgba(212, 175, 55, 0.2);
+    border-top: 4px solid #D4AF37;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.lobby-info {
+    background: rgba(76, 175, 80, 0.1);
+    border: 2px solid #4CAF50;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.lobby-info p {
+    font-size: 1.1rem;
+    color: #fff;
+    margin: 0.5rem 0;
+}
+
+.lobby-info strong {
+    color: #D4AF37;
+}
+
+.lobby-info span {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+/* Timer de turno com destaque */
+.timer {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #4CAF50;
+    padding: 0.2rem 0.5rem;
+    background: rgba(76, 175, 80, 0.2);
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.timer.warning {
+    color: #FFA500;
+    background: rgba(255, 165, 0, 0.2);
+    animation: pulse 0.5s ease-in-out infinite;
+}
+
+.timer.danger {
+    color: #FF4444;
+    background: rgba(255, 68, 68, 0.2);
+    animation: pulse 0.3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Botão de perigo (abandonar) */
+.btn-danger {
+    background: linear-gradient(135deg, #8B0000 0%, #B22222 100%);
+    border: 2px solid #8B0000;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #B22222 0%, #DC143C 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 0, 0, 0.4);
+}
+
+/* Modal de resultado com pontuação */
+#modal-pontuacao {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: rgba(212, 175, 55, 0.1);
+    border: 2px solid #D4AF37;
+    border-radius: 8px;
+    font-size: 1.1rem;
+}
+
+#modal-pontuacao p {
+    margin: 0.5rem 0;
+}
+
+#modal-pontuacao .pontos-ganhos {
+    color: #4CAF50;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+#modal-pontuacao .pontos-perdidos {
+    color: #FF4444;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Indicador de turno ativo */
+#turno-atual.meu-turno {
+    color: #4CAF50;
+    font-weight: bold;
+    animation: blink 1s ease-in-out infinite;
+}
+
+#turno-atual.turno-adversario {
+    color: #8B0000;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* Highlight visual para células válidas */
+.cell.valid-move {
+    background: rgba(76, 175, 80, 0.4) !important;
+    border: 2px solid #4CAF50 !important;
+    box-shadow: 0 0 12px rgba(76, 175, 80, 0.6);
+    cursor: pointer;
+}
+
+.cell.valid-move:hover {
+    background: rgba(76, 175, 80, 0.6) !important;
+    border-color: #66BB6A !important;
+}
+
+.cell.enemy-target {
+    background: rgba(244, 67, 54, 0.35) !important;
+    border: 2px solid #E53935 !important;
+    box-shadow: 0 0 12px rgba(229, 57, 53, 0.55);
+    cursor: crosshair;
+}
+
+.cell.enemy-target:hover {
+    background: rgba(244, 67, 54, 0.55) !important;
+    border-color: #EF5350 !important;
+}
+
+/* Highlight para células bloqueadas por cartas amigas */
+.cell.blocked {
+    background: rgba(158, 158, 158, 0.3) !important;
+    border: 2px dashed #999 !important;
+    box-shadow: 0 0 8px rgba(150, 150, 150, 0.4);
+    cursor: not-allowed;
+}
+
+.cell.blocked:hover {
+    background: rgba(158, 158, 158, 0.4) !important;
+    border-color: #aaa !important;
+}
+
+/* Card selecionado */
+.card-placed.selected {
+    filter: brightness(1.3) drop-shadow(0 0 8px #FFD700);
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+/* Permitir clique através das imagens dos cards (o clique vai para a célula) */
+.card-placed {
+    pointer-events: none;
+}
+
+/* Botão Finalizar Jogada dentro do deck */
+.finalizar-jogada-btn {
+    width: 100%;
+    margin-bottom: 0.2rem;
+    padding: 1.2rem 0.5rem; /* altura 4x maior */
+    font-size: 0.7rem;
+    border-radius: 6px;
+    border: 2px solid #D4AF37;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.9) 0%, rgba(255, 215, 0, 0.9) 100%);
+    color: #1a1a1a;
+    box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.finalizar-jogada-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(212, 175, 55, 0.45);
+    background: linear-gradient(135deg, rgba(255, 215, 0, 1) 0%, rgba(255, 235, 59, 1) 100%);
+}
+
+/* Estado desabilitado do botão de finalizar */
+.finalizar-jogada-btn.disabled,
+.finalizar-jogada-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+    filter: grayscale(10%);
+}
+
+/* ===== EFEITOS DE COMBATE ===== */
+
+/* Card atacante - borda vermelha pulsante */
+.card-attacking {
+    animation: pulse-attack 0.8s ease-in-out infinite;
+    border: 3px solid #FF0000 !important;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 0, 0, 0.5) !important;
+    z-index: 100 !important;
+}
+
+/* Card defensor - borda azul pulsante */
+.card-defending {
+    animation: pulse-defend 0.8s ease-in-out infinite;
+    border: 3px solid #00BFFF !important;
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.8), 0 0 40px rgba(0, 191, 255, 0.5) !important;
+    z-index: 100 !important;
+}
+
+/* Célula do atacante */
+.cell-attacking {
+    background: rgba(255, 0, 0, 0.3) !important;
+    border: 2px solid #FF0000 !important;
+    animation: glow-red 0.8s ease-in-out infinite;
+}
+
+/* Célula do defensor */
+.cell-defending {
+    background: rgba(0, 191, 255, 0.3) !important;
+    border: 2px solid #00BFFF !important;
+    animation: glow-blue 0.8s ease-in-out infinite;
+}
+
+/* Animação de pulso vermelho (atacante) */
+@keyframes pulse-attack {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 0, 0, 0.5);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(255, 0, 0, 1), 0 0 60px rgba(255, 0, 0, 0.7);
+    }
+}
+
+/* Animação de pulso azul (defensor) */
+@keyframes pulse-defend {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(0, 191, 255, 0.8), 0 0 40px rgba(0, 191, 255, 0.5);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(0, 191, 255, 1), 0 0 60px rgba(0, 191, 255, 0.7);
+    }
+}
+
+/* Brilho vermelho nas células */
+@keyframes glow-red {
+    0%, 100% {
+        box-shadow: inset 0 0 20px rgba(255, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow: inset 0 0 30px rgba(255, 0, 0, 0.6);
+    }
+}
+
+/* Brilho azul nas células */
+@keyframes glow-blue {
+    0%, 100% {
+        box-shadow: inset 0 0 20px rgba(0, 191, 255, 0.3);
+    }
+    50% {
+        box-shadow: inset 0 0 30px rgba(0, 191, 255, 0.6);
+    }
+}
+
+/* ===== Dicas flutuantes (tooltip) ===== */
+.hint-tooltip {
+    position: fixed; /* Posicionada pela viewport para evitar problemas de offset */
+    z-index: 1000;
+    background: rgba(33, 33, 33, 0.95);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+    pointer-events: none;
+    transform: translate(-50%, -100%);
+    opacity: 0;
+    animation: hint-fade 1.6s ease-out forwards;
+}
+
+@keyframes hint-fade {
+    0% { opacity: 0; transform: translate(-50%, -90%); }
+    10% { opacity: 1; transform: translate(-50%, -100%); }
+    85% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Efeito de choque durante combate */
+.combat-shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    10% { transform: translateX(-5px) rotate(-2deg); }
+    20% { transform: translateX(5px) rotate(2deg); }
+    30% { transform: translateX(-5px) rotate(-2deg); }
+    40% { transform: translateX(5px) rotate(2deg); }
+    50% { transform: translateX(-5px) rotate(-2deg); }
+    60% { transform: translateX(5px) rotate(2deg); }
+    70% { transform: translateX(-5px) rotate(-2deg); }
+    80% { transform: translateX(5px) rotate(2deg); }
+    90% { transform: translateX(-5px) rotate(-1deg); }
+}
+
+/* Card revelado - zoom e brilho */
+.card-revealing {
+    animation: reveal-card 0.6s ease-out forwards;
+}
+
+@keyframes reveal-card {
+    0% {
+        transform: scale(0.8) rotateY(90deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.15) rotateY(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+/* Linha de energia conectando atacante e defensor */
+.combat-line {
+    position: absolute;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        rgba(255, 0, 0, 0) 0%, 
+        rgba(255, 0, 0, 1) 20%, 
+        rgba(255, 215, 0, 1) 50%, 
+        rgba(0, 191, 255, 1) 80%, 
+        rgba(0, 191, 255, 0) 100%
+    );
+    transform-origin: left center;
+    animation: energy-flow 0.8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 99;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+@keyframes energy-flow {
+    0%, 100% {
+        opacity: 0.6;
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    }
+    50% {
+        opacity: 1;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 1);
+    }
+}
+
+/* Responsividade adicional */
+@media (max-width: 768px) {
+    .lobby-box {
+        padding: 2rem 1.5rem;
+    }
+    
+    .lobby-box h2 {
+        font-size: 1.5rem;
+    }
+    
+    .lobby-status p {
+        font-size: 1rem;
+    }
+}
+

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<title>World War</title>
+<style>
+html, body {
+	height: 100vh;
+	margin: 0;
+	padding: 0;
+	background: url("../assets/img/guerra.jpg") no-repeat center center fixed;
+	background-size: cover;
+	background-attachment: fixed;
+}
+</style>
+<link rel="stylesheet" type="text/css" href="../assets/css/style.css" />
+<meta name="charset" content="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="keywords" content="world war, estrategia, card, carta, guerra">
+<link rel="shortcut icon" type="image/x-icon" href="../assets/img/logoGame.png">
+</head>
+
+<body>
+<div class="esta_div"><img class="logo-inline" src="../assets/img/logoGame.png" alt="World War" />World War</div>
+<div class="principal">
+    <p id="titulo_div">Bem vindo ao jogo World War</p>
+    <div class="container_login">
+        <div class="div_login"> 
+            <form name="loginform" method="post" action="../src/userauthentication.php">
+                <label>E-mail:</label> <input type="text" name="email" placeholder="seu@email.com" required /> <br />
+                <label>Senha:</label> <input type="password" name="senha" placeholder="*********" required /> <br />
+                <input type="submit" value="Clique para Iniciar" />
+            </form> 
+        </div>
+
+        <div class="atalhos">
+            <a href="../src/cadastro.php">Cadastre-se</a>
+            <a href="Regras.html">Regras</a>
+            <a href="mapas.html">Mapas</a>
+            <a href="cards.html">Cards</a>
+            <a href="desenvolvedor.html">Sobre</a>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>
